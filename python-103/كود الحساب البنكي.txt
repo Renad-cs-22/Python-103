@@ -1,0 +1,68 @@
+from datetime import datetime
+
+class BankAccount:
+
+    def __init__(self):
+        self.balance = 0   # الرصيد يبدأ بصفر
+
+    # دالة تنسيق الوقت
+    def formatted_datetime(self):
+        now = datetime.now()
+
+        # اليوم
+        weekday = now.strftime("%A")  # English day
+        days_ar = {
+            "Saturday": "السبت",
+            "Sunday": "الأحد",
+            "Monday": "الاثنين",
+            "Tuesday": "الثلاثاء",
+            "Wednesday": "الأربعاء",
+            "Thursday": "الخميس",
+            "Friday": "الجمعة"
+        }
+        weekday_ar = days_ar[weekday]
+
+        # التاريخ
+        day = now.day
+        month = now.month
+        year = now.year
+
+        # أسماء الشهور بالعربية
+        months_ar = [
+            "", "يناير", "فبراير", "مارس", "أبريل",
+            "مايو", "يونيو", "يوليو", "أغسطس",
+            "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+        ]
+        month_ar = months_ar[month]
+
+        # الوقت
+        time_str = now.strftime("%I:%M%p").lower()
+
+        return weekday_ar, day, month_ar, year, time_str
+
+    # عملية الإيداع
+    def deposit(self, amount):
+        self.balance += amount
+        weekday, day, month, year, time_str = self.formatted_datetime()
+        print(f"تم إيداع {amount} ريال لرصيدك البنكي في يوم {weekday}، {day} {month} {year}، الساعة {time_str}.")
+
+    # عملية السحب
+    def withdraw(self, amount):
+        if amount > self.balance:
+            print("❌ لا يمكن السحب. الرصيد غير كافٍ.")
+            return
+
+        self.balance -= amount
+        weekday, day, month, year, time_str = self.formatted_datetime()
+        print(f"تم خصم {amount} ريال من رصيدك البنكي في يوم {weekday}، {day} {month} {year}، الساعة {time_str}.")
+
+    # استعلام عن الرصيد
+    def check_balance(self):
+        print(f"🔹 رصيدك الحالي: {self.balance} ريال")
+
+
+account = BankAccount()
+
+account.deposit(2000)
+account.withdraw(15000)
+account.check_balance()
